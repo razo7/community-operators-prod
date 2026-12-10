@@ -9,9 +9,14 @@ entries:
 - entries:
   - name: storage-based-remediation.v0.3.0
     skipRange: <0.3.0
+  - name: storage-based-remediation.v0.3.1
+    replaces: storage-based-remediation.v0.3.0
+    skipRange: <0.3.1
   name: stable
   package: storage-based-remediation
   schema: olm.channel
 - image: quay.io/community-operator-pipeline-prod/storage-based-remediation@sha256:bf24c8bd3c51e3033d9a6a73fedf58f55932859d7339993c462cfc474161b743
+  schema: olm.bundle
+- image: quay.io/community-operator-pipeline-prod/storage-based-remediation@sha256:c2064500d9777e0ddea27e33d9a49679c12f872277a7dfba862fa1f434cae281
   schema: olm.bundle
 schema: olm.template.basic

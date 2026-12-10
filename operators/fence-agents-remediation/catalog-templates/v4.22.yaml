@@ -33,6 +33,9 @@ entries:
   - name: fence-agents-remediation.v0.8.0
     replaces: fence-agents-remediation.v0.7.0
     skipRange: '>=0.0.1'
+  - name: fence-agents-remediation.v0.8.1
+    replaces: fence-agents-remediation.v0.8.0
+    skipRange: '>=0.0.1'
   name: stable
   package: fence-agents-remediation
   schema: olm.channel
@@ -53,5 +56,7 @@ entries:
 - image: quay.io/community-operator-pipeline-prod/fence-agents-remediation@sha256:e484841f6b041121c91e8591447bb6bc1885adac12d189f27fdea59cb3de7e7c
   schema: olm.bundle
 - image: quay.io/community-operator-pipeline-prod/fence-agents-remediation@sha256:b8e1d0a81932200d8a80f06fe305bf2478309ec92222e990a60062b628cbaa41
+  schema: olm.bundle
+- image: quay.io/community-operator-pipeline-prod/fence-agents-remediation@sha256:9f9ad020d075f413d5f188f0a611e4757244e0fc78104e2d32c852ab5ce92b6d
   schema: olm.bundle
 schema: olm.template.basic

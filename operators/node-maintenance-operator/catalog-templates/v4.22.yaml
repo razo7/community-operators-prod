@@ -41,6 +41,9 @@ entries:
   - name: node-maintenance-operator.v0.21.0
     replaces: node-maintenance-operator.v0.20.1
     skipRange: '>=0.12.0'
+  - name: node-maintenance-operator.v0.21.1
+    replaces: node-maintenance-operator.v0.21.0
+    skipRange: '>=0.12.0'
   name: stable
   package: node-maintenance-operator
   schema: olm.channel
@@ -67,5 +70,7 @@ entries:
 - image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:a1565afc6cc05e348da137646c0df849ba9fcf99c6e58f6787ed7a96d52dc8b7
   schema: olm.bundle
 - image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:9bc1a561b18a4694782748efca12cdb1ef2a2e04e9a905474e826978490d80b7
+  schema: olm.bundle
+- image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:df1a1c45ddda41c85acd5f9613d63bd0e3259b2ae1a7fad157173481ee398fab
   schema: olm.bundle
 schema: olm.template.basic

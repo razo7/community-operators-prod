@@ -25,6 +25,9 @@ entries:
   - name: self-node-remediation.v0.13.0
     replaces: self-node-remediation.v0.12.1
     skipRange: '>=0.4.0 <0.13.0'
+  - name: self-node-remediation.v0.13.1
+    replaces: self-node-remediation.v0.13.0
+    skipRange: '>=0.4.0 <0.13.1'
   - name: self-node-remediation.v0.4.0
     skipRange: '>=0.1.0 <0.4.0'
   - name: self-node-remediation.v0.5.0
@@ -62,6 +65,8 @@ entries:
 - image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:91e7ed0e1b27bf7b05ca80bec6d1b49cfb36f58175bf3fc820dc29a1df926350
   schema: olm.bundle
 - image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:26d34d225c7a5a76f3b4d4a707ace014db8e901f09072c96041b60e01f526722
+  schema: olm.bundle
+- image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:2469559a997a90a4f0c25136094382be775feee2cc2c1a319f91902e7e2b97f3
   schema: olm.bundle
 - image: quay.io/openshift-community-operators/self-node-remediation@sha256:9454126f7dd636f0b551c972d5587653e13b0d1b26ad24be92d11f6de297e1f5
   schema: olm.bundle

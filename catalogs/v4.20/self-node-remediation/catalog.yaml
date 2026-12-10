@@ -25,6 +25,9 @@ entries:
 - name: self-node-remediation.v0.13.0
   replaces: self-node-remediation.v0.12.1
   skipRange: '>=0.4.0 <0.13.0'
+- name: self-node-remediation.v0.13.1
+  replaces: self-node-remediation.v0.13.0
+  skipRange: '>=0.4.0 <0.13.1'
 - name: self-node-remediation.v0.4.0
   skipRange: '>=0.1.0 <0.4.0'
 - name: self-node-remediation.v0.5.0
@@ -1205,6 +1208,198 @@ relatedImages:
 - image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:26d34d225c7a5a76f3b4d4a707ace014db8e901f09072c96041b60e01f526722
   name: ""
 - image: quay.io/medik8s/self-node-remediation-operator:v0.13.0
+  name: ""
+schema: olm.bundle
+---
+image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:2469559a997a90a4f0c25136094382be775feee2cc2c1a319f91902e7e2b97f3
+name: self-node-remediation.v0.13.1
+package: self-node-remediation
+properties:
+- type: olm.gvk
+  value:
+    group: self-node-remediation.medik8s.io
+    kind: SelfNodeRemediation
+    version: v1alpha1
+- type: olm.gvk
+  value:
+    group: self-node-remediation.medik8s.io
+    kind: SelfNodeRemediationConfig
+    version: v1alpha1
+- type: olm.gvk
+  value:
+    group: self-node-remediation.medik8s.io
+    kind: SelfNodeRemediationTemplate
+    version: v1alpha1
+- type: olm.package
+  value:
+    packageName: self-node-remediation
+    version: 0.13.1
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: |-
+        [
+          {
+            "apiVersion": "self-node-remediation.medik8s.io/v1alpha1",
+            "kind": "SelfNodeRemediation",
+            "metadata": {
+              "name": "selfnoderemediation-sample"
+            },
+            "spec": {}
+          },
+          {
+            "apiVersion": "self-node-remediation.medik8s.io/v1alpha1",
+            "kind": "SelfNodeRemediationConfig",
+            "metadata": {
+              "name": "self-node-remediation-config",
+              "namespace": "self-node-remediation"
+            },
+            "spec": {}
+          },
+          {
+            "apiVersion": "self-node-remediation.medik8s.io/v1alpha1",
+            "kind": "SelfNodeRemediationTemplate",
+            "metadata": {
+              "name": "selfnoderemediationtemplate-sample"
+            },
+            "spec": {
+              "template": {
+                "spec": {}
+              }
+            }
+          }
+        ]
+      capabilities: Basic Install
+      categories: OpenShift Optional
+      containerImage: quay.io/medik8s/self-node-remediation-operator:v0.13.1
+      createdAt: "2026-12-07 12:33:41"
+      description: Self Node Remediation Operator for remediate itself in case of
+        a failure.
+      features.operators.openshift.io/disconnected: "true"
+      features.operators.openshift.io/fips-compliant: "false"
+      features.operators.openshift.io/proxy-aware: "false"
+      features.operators.openshift.io/tls-profiles: "false"
+      features.operators.openshift.io/token-auth-aws: "false"
+      features.operators.openshift.io/token-auth-azure: "false"
+      features.operators.openshift.io/token-auth-gcp: "false"
+      olm.skipRange: '>=0.4.0 <0.13.1'
+      operatorframework.io/suggested-namespace: openshift-workload-availability
+      operatorframework.io/suggested-namespace-template: '{"kind":"Namespace","apiVersion":"v1","metadata":{"name":"openshift-workload-availability","annotations":{"openshift.io/node-selector":""}}}'
+      operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine",
+        "OpenShift Container Platform", "OpenShift Platform Plus"]'
+      operators.operatorframework.io/builder: operator-sdk-v1.42.2
+      operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+      repository: https://github.com/medik8s/self-node-remediation
+      support: Medik8s
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: SelfNodeRemediationConfig is the Schema for the selfnoderemediationconfigs
+          API in which a user can configure the self node remediation agents
+        displayName: Self Node Remediation Config
+        kind: SelfNodeRemediationConfig
+        name: selfnoderemediationconfigs.self-node-remediation.medik8s.io
+        resources:
+        - kind: SelfNodeRemediationConfig
+          name: selfnoderemediationconfigs
+          version: v1alpha1
+        version: v1alpha1
+      - description: SelfNodeRemediation is the Schema for the selfnoderemediations
+          API
+        displayName: Self Node Remediation
+        kind: SelfNodeRemediation
+        name: selfnoderemediations.self-node-remediation.medik8s.io
+        resources:
+        - kind: SelfNodeRemediation
+          name: selfnoderemediations
+          version: v1alpha1
+        statusDescriptors:
+        - description: |-
+            Represents the observations of a SelfNodeRemediation's current state.
+            Known .status.conditions.type are: "Processing"
+          displayName: conditions
+          path: conditions
+          x-descriptors:
+          - urn:alm:descriptor:com.tectonic.ui:conditions
+        - description: |-
+            LastError captures the last error that occurred during remediation.
+            If no error occurred it would be empty
+          displayName: Last Error
+          path: lastError
+        - description: |-
+            Phase represents the current phase of remediation,
+            One of: TBD
+          displayName: Phase
+          path: phase
+        - description: TimeAssumedRebooted is the time by then the unhealthy node
+            assumed to be rebooted
+          displayName: Time Assumed Rebooted
+          path: timeAssumedRebooted
+        version: v1alpha1
+      - description: SelfNodeRemediationTemplate is the Schema for the selfnoderemediationtemplates
+          API
+        displayName: Self Node Remediation Template
+        kind: SelfNodeRemediationTemplate
+        name: selfnoderemediationtemplates.self-node-remediation.medik8s.io
+        resources:
+        - kind: SelfNodeRemediationTemplate
+          name: selfnoderemediationtemplates
+          version: v1alpha1
+        specDescriptors:
+        - description: Template defines the desired state of SelfNodeRemediationTemplate
+          displayName: Template
+          path: template
+        version: v1alpha1
+    description: This self node remediation operator is using an alternate mechanism
+      for a node in a cluster to detect its health status and take actions to remediate
+      itself in case of a failure. While not all remediation events can result in
+      the node returning to a healthy state, the operator does allow surviving parts
+      of the cluster to assume the node has reached a safe state so that it’s workloads
+      can be automatically recovered. A prerequisite for the Self Node Remediation
+      operator is a functioning health detection system that implements the external
+      remediation API, such as Node Health Check Operator or Machine Health Check
+      Controller (in OCP or Cluster-API based clusters). Once a node/machine is unhealthy,
+      the detection system will create the SelfNodeRemediation CR, which triggers
+      the Self Node Remediation Operator. For this the configuration of the health
+      detection system needs to refer to a SelfNodeRemediationTemplate CR. Such a
+      template is created by default in the operator's namespace, for usage in other
+      namespaces it needs to be created manually. The Node Health Check Operator is
+      configured to use Self Node Remediation by default.
+    displayName: Self Node Remediation Operator - Community Edition
+    installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - fencing
+    - remediation
+    - auto-healing
+    - recovery
+    - high-availability
+    - baremetal
+    - SNR
+    links:
+    - name: Self Node Remediation
+      url: https://medik8s.io
+    - name: Source Code
+      url: https://github.com/medik8s/self-node-remediation
+    maintainers:
+    - email: medik8s@googlegroups.com
+      name: Medik8s Team
+    maturity: alpha
+    minKubeVersion: 1.25.0
+    provider:
+      name: Medik8s
+      url: https://www.medik8s.io/
+relatedImages:
+- image: quay.io/community-operator-pipeline-prod/self-node-remediation@sha256:2469559a997a90a4f0c25136094382be775feee2cc2c1a319f91902e7e2b97f3
+  name: ""
+- image: quay.io/medik8s/self-node-remediation-operator:v0.13.1
   name: ""
 schema: olm.bundle
 ---

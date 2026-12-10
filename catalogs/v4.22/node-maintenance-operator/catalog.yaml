@@ -41,6 +41,9 @@ entries:
 - name: node-maintenance-operator.v0.21.0
   replaces: node-maintenance-operator.v0.20.1
   skipRange: '>=0.12.0'
+- name: node-maintenance-operator.v0.21.1
+  replaces: node-maintenance-operator.v0.21.0
+  skipRange: '>=0.12.0'
 name: stable
 package: node-maintenance-operator
 schema: olm.channel
@@ -1620,5 +1623,145 @@ relatedImages:
 - image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:9bc1a561b18a4694782748efca12cdb1ef2a2e04e9a905474e826978490d80b7
   name: ""
 - image: quay.io/medik8s/node-maintenance-operator:v0.21.0
+  name: ""
+schema: olm.bundle
+---
+image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:df1a1c45ddda41c85acd5f9613d63bd0e3259b2ae1a7fad157173481ee398fab
+name: node-maintenance-operator.v0.21.1
+package: node-maintenance-operator
+properties:
+- type: olm.gvk
+  value:
+    group: nodemaintenance.medik8s.io
+    kind: NodeMaintenance
+    version: v1beta1
+- type: olm.package
+  value:
+    packageName: node-maintenance-operator
+    version: 0.21.1
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: |-
+        [
+          {
+            "apiVersion": "nodemaintenance.medik8s.io/v1beta1",
+            "kind": "NodeMaintenance",
+            "metadata": {
+              "name": "nodemaintenance-sample"
+            },
+            "spec": {
+              "nodeName": "node02",
+              "reason": "Test node maintenance"
+            }
+          }
+        ]
+      capabilities: Basic Install
+      categories: OpenShift Optional
+      containerImage: quay.io/medik8s/node-maintenance-operator:v0.21.1
+      createdAt: "2026-12-07 12:34:54"
+      description: Node Maintenance Operator for cordoning and draining nodes.
+      features.operators.openshift.io/disconnected: "true"
+      features.operators.openshift.io/fips-compliant: "false"
+      features.operators.openshift.io/proxy-aware: "false"
+      features.operators.openshift.io/tls-profiles: "false"
+      features.operators.openshift.io/token-auth-aws: "false"
+      features.operators.openshift.io/token-auth-azure: "false"
+      features.operators.openshift.io/token-auth-gcp: "false"
+      olm.skipRange: '>=0.12.0'
+      operatorframework.io/suggested-namespace: openshift-workload-availability
+      operatorframework.io/suggested-namespace-template: '{"kind":"Namespace","apiVersion":"v1","metadata":{"name":"openshift-workload-availability","annotations":{"openshift.io/node-selector":""}}}'
+      operators.openshift.io/valid-subscription: '["OpenShift Kubernetes Engine",
+        "OpenShift Container Platform", "OpenShift Platform Plus"]'
+      operators.operatorframework.io/builder: operator-sdk-v1.42.2
+      operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+      repository: https://github.com/medik8s/node-maintenance-operator
+      support: Medik8s
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: NodeMaintenance is the Schema for the nodemaintenances API
+        displayName: Node Maintenance
+        kind: NodeMaintenance
+        name: nodemaintenances.nodemaintenance.medik8s.io
+        resources:
+        - kind: NodeMaintenance
+          name: nodemaintenances
+          version: v1beta1
+        specDescriptors:
+        - description: Node name to apply maintanance on/off
+          displayName: Node Name
+          path: nodeName
+        - description: Reason for maintanance
+          displayName: Reason
+          path: reason
+        statusDescriptors:
+        - description: Percentage completion of draining the node
+          displayName: Drain Progress
+          path: drainProgress
+        - description: Consecutive number of errors upon obtaining a lease
+          displayName: Error On Lease Count
+          path: errorOnLeaseCount
+        - description: EvictionPods is the total number of pods up for eviction from
+            the start
+          displayName: Eviction Pods
+          path: evictionPods
+        - description: LastError represents the latest error if any in the latest
+            reconciliation
+          displayName: Last Error
+          path: lastError
+        - description: The last time the status has been updated
+          displayName: Last Update
+          path: lastUpdate
+        - description: PendingPods is a list of pending pods for eviction
+          displayName: Pending Pods
+          path: pendingPods
+        - description: PendingPodsRefs is a list of refs of pending pods for eviction
+          displayName: Pending Pods Refs
+          path: pendingPodsRefs
+        - description: Phase is the represtation of the maintenance progress (Running,Succeeded,Failed)
+          displayName: Phase
+          path: phase
+        - description: TotalPods is the total number of all pods on the node from
+            the start
+          displayName: Total Pods
+          path: totalpods
+        version: v1beta1
+    description: |
+      Node Maintenance Operator (NMO)
+
+      This operator will keep nodes cordoned and drained while a matching NodeMaintenance (nm) custom resource exists.
+      This is useful when investigating problems with a machine, or performing an operation on the underlying machine that might result in node failure.
+    displayName: Node Maintenance Operator - Community Edition
+    installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - medik8s
+    - Node-maintenance
+    - nmo
+    links:
+    - name: Node Maintenance Operator
+      url: https://medik8s.io
+    - name: Source Code
+      url: https://github.com/medik8s/node-maintenance-operator
+    maintainers:
+    - email: medik8s@googlegroups.com
+      name: Medik8s Team
+    maturity: beta
+    minKubeVersion: 1.23.0
+    provider:
+      name: Medik8s
+      url: https://github.com/medik8s
+relatedImages:
+- image: quay.io/community-operator-pipeline-prod/node-maintenance-operator@sha256:df1a1c45ddda41c85acd5f9613d63bd0e3259b2ae1a7fad157173481ee398fab
+  name: ""
+- image: quay.io/medik8s/node-maintenance-operator:v0.21.1
   name: ""
 schema: olm.bundle

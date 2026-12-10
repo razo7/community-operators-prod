@@ -9,6 +9,9 @@ schema: olm.package
 entries:
 - name: storage-based-remediation.v0.3.0
   skipRange: <0.3.0
+- name: storage-based-remediation.v0.3.1
+  replaces: storage-based-remediation.v0.3.0
+  skipRange: <0.3.1
 name: stable
 package: storage-based-remediation
 schema: olm.channel
@@ -164,5 +167,159 @@ relatedImages:
 - image: quay.io/medik8s/storage-based-remediation-agent:v0.3.0
   name: agent
 - image: quay.io/medik8s/storage-based-remediation-operator:v0.3.0
+  name: ""
+schema: olm.bundle
+---
+image: quay.io/community-operator-pipeline-prod/storage-based-remediation@sha256:c2064500d9777e0ddea27e33d9a49679c12f872277a7dfba862fa1f434cae281
+name: storage-based-remediation.v0.3.1
+package: storage-based-remediation
+properties:
+- type: olm.gvk
+  value:
+    group: storage-based-remediation.medik8s.io
+    kind: StorageBasedRemediation
+    version: v1alpha1
+- type: olm.gvk
+  value:
+    group: storage-based-remediation.medik8s.io
+    kind: StorageBasedRemediationConfig
+    version: v1alpha1
+- type: olm.gvk
+  value:
+    group: storage-based-remediation.medik8s.io
+    kind: StorageBasedRemediationTemplate
+    version: v1alpha1
+- type: olm.package
+  value:
+    packageName: storage-based-remediation
+    version: 0.3.1
+- type: olm.csv.metadata
+  value:
+    annotations:
+      alm-examples: |-
+        [
+          {
+            "apiVersion": "storage-based-remediation.medik8s.io/v1alpha1",
+            "kind": "StorageBasedRemediation",
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/managed-by": "kustomize",
+                "app.kubernetes.io/name": "sbr-operator"
+              },
+              "name": "worker-1",
+              "namespace": "default"
+            },
+            "spec": {}
+          },
+          {
+            "apiVersion": "storage-based-remediation.medik8s.io/v1alpha1",
+            "kind": "StorageBasedRemediationConfig",
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/managed-by": "kustomize",
+                "app.kubernetes.io/name": "sbr-operator"
+              },
+              "name": "storagebasedremediationconfig-sample"
+            },
+            "spec": {
+              "nodeSelector": {
+                "node-role.kubernetes.io/worker": ""
+              },
+              "sharedStorageClass": "shared-storage-class",
+              "watchdogPath": "/dev/watchdog"
+            }
+          },
+          {
+            "apiVersion": "storage-based-remediation.medik8s.io/v1alpha1",
+            "kind": "StorageBasedRemediationTemplate",
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/managed-by": "kustomize",
+                "app.kubernetes.io/name": "sbr-operator"
+              },
+              "name": "storagebasedremediationtemplate-sample"
+            },
+            "spec": null
+          }
+        ]
+      capabilities: Basic Install
+      categories: OpenShift Optional
+      containerImage: quay.io/medik8s/storage-based-remediation-operator:v0.3.1
+      createdAt: "2026-12-07T12:35:41Z"
+      description: Storage-Based Remediation Operator for remediating nodes using
+        storage-based fencing (SBD/STONITH).
+      olm.skipRange: <0.3.1
+      operatorframework.io/suggested-namespace: openshift-workload-availability
+      operatorframework.io/suggested-namespace-template: '{"kind":"Namespace","apiVersion":"v1","metadata":{"name":"openshift-workload-availability","annotations":{"openshift.io/node-selector":""}}}'
+      operators.operatorframework.io/builder: operator-sdk-v1.42.2
+      operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
+      repository: https://github.com/medik8s/storage-based-remediation
+      support: Medik8s
+    apiServiceDefinitions: {}
+    crdDescriptions:
+      owned:
+      - description: StorageBasedRemediationConfig is the Schema for the storagebasedremediationconfigs
+          API.
+        displayName: StorageBasedRemediationConfig
+        kind: StorageBasedRemediationConfig
+        name: storagebasedremediationconfigs.storage-based-remediation.medik8s.io
+        version: v1alpha1
+      - description: StorageBasedRemediation is the Schema for the storagebasedremediations
+          API.
+        displayName: StorageBasedRemediation
+        kind: StorageBasedRemediation
+        name: storagebasedremediations.storage-based-remediation.medik8s.io
+        version: v1alpha1
+      - description: StorageBasedRemediationTemplate is the Schema for the storagebasedremediationtemplates
+          API.
+        displayName: StorageBasedRemediation Template
+        kind: StorageBasedRemediationTemplate
+        name: storagebasedremediationtemplates.storage-based-remediation.medik8s.io
+        version: v1alpha1
+    description: |
+      ### Introduction
+      Storage-Based Remediation (SBR) is a Kubernetes operator that provides automated node remediation when nodes become unresponsive by leveraging shared block storage for fencing operations.
+      The operator implements a cloud-native approach to storage-based fencing for Kubernetes environments where traditional out-of-band management (IPMI, iDRAC) is unavailable.
+
+      ### Compatibility
+      SBR integrates with the Medik8s Node HealthCheck Operator [(NHC)](https://github.com/medik8s/node-healthcheck-operator) which detects unhealthy nodes and creates remediation CRs.
+      It is recommended to use SBR with NHC for fully automating the remediation process, but it can be used as a standalone remediator for experienced users.
+
+      ### Advantages
+      - **Shared Storage Fencing** - Uses CSI block PVs with concurrent multi-node access for inter-node communication, providing reliable node fencing without requiring out-of-band management hardware.
+      - **Dual Watchdog System** - Combines shared storage watchdog with local kernel watchdog for robust failure detection and automatic recovery.
+      - **Split-Brain Prevention** - Shared storage arbitration ensures cluster consistency and prevents split-brain scenarios in stateful workloads.
+      - **Cloud-Native** - Built for Kubernetes environments with native CRD integration and support for various storage backends (e.g., Ceph RBD, OpenShift Data Foundation).
+    displayName: Storage-Based Remediation - Community Edition
+    installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    keywords:
+    - sbr
+    - storage
+    - remediation
+    links:
+    - name: Storage-Based Remediation
+      url: https://medik8s.io
+    maintainers:
+    - email: medik8s@googlegroups.com
+      name: Medik8s Team
+    maturity: alpha
+    minKubeVersion: 1.26.0
+    provider:
+      name: medik8s
+      url: https://github.com/medik8s
+relatedImages:
+- image: quay.io/community-operator-pipeline-prod/storage-based-remediation@sha256:c2064500d9777e0ddea27e33d9a49679c12f872277a7dfba862fa1f434cae281
+  name: ""
+- image: quay.io/medik8s/storage-based-remediation-agent:v0.3.1
+  name: agent
+- image: quay.io/medik8s/storage-based-remediation-operator:v0.3.1
   name: ""
 schema: olm.bundle
